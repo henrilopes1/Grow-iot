@@ -1,25 +1,4 @@
 services:
-  mysql:
-    image: mysql:8.0
-    container_name: cabine-mysql
-    restart: unless-stopped
-    environment:
-      MYSQL_ROOT_PASSWORD: rootpass123
-      MYSQL_DATABASE: cabine_db
-      MYSQL_USER: cabine_user
-      MYSQL_PASSWORD: cabine_pass
-    ports:
-      - "3306:3306"
-    volumes:
-      - mysql_data:/var/lib/mysql
-      - ./db/create_tables.sql:/docker-entrypoint-initdb.d/01_create_tables.sql
-      - ./db/seeds.sql:/docker-entrypoint-initdb.d/02_seeds.sql
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "cabine_user", "-pcabine_pass"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
   mosquitto:
     image: eclipse-mosquitto:2.0
     container_name: cabine-mosquitto
@@ -32,6 +11,5 @@ services:
       - mosquitto_log:/mosquitto/log
 
 volumes:
-  mysql_data:
   mosquitto_data:
   mosquitto_log:
